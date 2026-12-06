@@ -26,7 +26,7 @@ function Main({ accounts, onAdd, onDelete }) {
 	const [accountNumber, setAccountNumber] = useState("");
 	const [accountType, setAccountType] = useState("Savings");
 
-	function handleSubmit(e) {
+	function subBotton(e) {
 		e.preventDefault();
 
 		const newAccount = {
@@ -44,7 +44,7 @@ function Main({ accounts, onAdd, onDelete }) {
 
 	return (
 		<main className="main">
-			<form className="form" onSubmit={handleSubmit}>
+			<form className="form" onSubmit={subBotton}>
 				<input
 					type="text"
 					placeholder="Customer Name"
