@@ -19,33 +19,82 @@
 // }
 
 // export default Main;
-
-import AccountForm from "./AccountForm";
+import { useState } from "react";
 
 function Main({ accounts, onAdd, onDelete }) {
-  return (
-    <main className="main">
-      <AccountForm onAdd={onAdd} />
-      <div className="cards-container">
-        {accounts.map(function (acc) {
-          return (
-            <div className="card" key={acc.id}>
-              <h3>{acc.customerName}</h3>
-              <p>Number: {acc.accountNumber}</p>
-              <p>Type: {acc.accountType}</p>
-              <button
-                onClick={function () {
-                  onDelete(acc.id);
-                }}
-              >
-                Delete
-              </button>
-            </div>
-          );
-        })}
-      </div>
-    </main>
-  );
+	const [customerName, setCustomerName] = useState("");
+	const [accountNumber, setAccountNumber] = useState("");
+	const [accountType, setAccountType] = useState("Savings");
+
+	function handleSubmit(e) {
+		e.preventDefault();
+
+		const newAccount = {
+			customerName: customerName,
+			accountNumber: accountNumber,
+			accountType: accountType,
+		};
+
+		onAdd(newAccount);
+
+		setCustomerName("");
+		setAccountNumber("");
+		setAccountType("Savings");
+	}
+
+	return (
+		<main className="main">
+			<form className="form" onSubmit={handleSubmit}>
+				<input
+					type="text"
+					placeholder="Customer Name"
+					value={customerName}
+					onChange={function (e) {
+						setCustomerName(e.target.value);
+					}}
+					required
+				/>
+				<input
+					type="text"
+					placeholder="Account Number"
+					value={accountNumber}
+					onChange={function (e) {
+						setAccountNumber(e.target.value);
+					}}
+					required
+				/>
+				<select
+					value={accountType}
+					onChange={function (e) {
+						setAccountType(e.target.value);
+					}}
+				>
+					<option value="Savings">Savings</option>
+					<option value="Student accounts">Student accounts</option>
+				</select>
+				<button type="submit">Add</button>
+			</form>
+
+			<div className="cards-container">
+				{accounts.map(function (acc) {
+					return (
+						<div className="card" key={acc.id}>
+							<h3>{acc.customerName}</h3>
+							<p>Number: {acc.accountNumber}</p>
+							<p>Type: {acc.accountType}</p>
+							<button
+								onClick={function () {
+									onDelete(acc.id);
+								}}
+							>
+								Delete
+							</button>
+						</div>
+					);
+				})}
+			</div>
+		</main>
+	);
 }
 
 export default Main;
