@@ -39,7 +39,9 @@
 // }
 
 import { createContext, useState, useEffect } from "react";
-import api from "../api/axios";
+import axios from "axios";
+
+const API_URL = "http://localhost:3001/accounts";
 
 export const BankContext = createContext();
 
@@ -47,7 +49,7 @@ export function BankProvider(props) {
   const [accounts, setAccounts] = useState([]);
 
   async function getAccounts() {
-    const res = await api.get("/accounts");
+    const res = await axios.get(API_URL);
     setAccounts(res.data);
   }
 
@@ -56,7 +58,7 @@ export function BankProvider(props) {
   }, []);
 
   async function addAccount(newAcc) {
-    await api.post("/accounts", {
+    await axios.post(API_URL, {
       customerName: newAcc.customerName,
       accountNumber: newAcc.accountNumber,
       accountType: newAcc.accountType,
@@ -65,7 +67,7 @@ export function BankProvider(props) {
   }
 
   async function deleteAccount(id) {
-    await api.delete("/accounts/" + id);
+    await axios.delete(API_URL + "/" + id);
     getAccounts();
   }
 
