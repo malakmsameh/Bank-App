@@ -1,22 +1,19 @@
-// function Header()
-// {
-// 	return (
-// 			<header className="header">
-// 				<h1>Bank App</h1>
-// 			</header>
-// 	);
-// }
+import { useContext } from "react";
+import { Link } from "react-router-dom";
+import { BankContext } from "./BankContext";
 
-// export default Header;
+function Header() {
+  const bank = useContext(BankContext);
 
-
-function Header({ numberOfAccounts }) {
-	return (
-		<header className="header">
-			<h1>Bank App</h1>
-			<span>Accounts: {numberOfAccounts}</span>
-		</header>
-	);
+  return (
+    <header className="header">
+      <h1>Bank App</h1>
+      <span>Accounts: {bank.accounts.length}</span>
+      <nav>
+        <Link to="/">Home</Link> | <Link to="/add">Add Account</Link> | <Link to="/about">About</Link>
+      </nav>
+    </header>
+  );
 }
 
 export default Header;
